@@ -13,31 +13,40 @@ class CustomDrawer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       color: Colors.white,
-      child: const Column(
-        children: [
-          UserInfoCard(
-            uilModel: UserInfoCardModel(
-              title: 'Lekan Okeowo',
-              subTitle: 'demo@gmail.com',
-              image: Assets.imagesAvatar3,
+      child: const CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(
+            child: UserInfoCard(
+              uilModel: UserInfoCardModel(
+                title: 'Lekan Okeowo',
+                subTitle: 'demo@gmail.com',
+                image: Assets.imagesAvatar3,
+              ),
             ),
           ),
-          SizedBox(height: 8),
+          SliverToBoxAdapter(child: SizedBox(height: 8)),
           DrawerItemsListView(),
-          Expanded(child: SizedBox()),
-          InActiveDrawerItem(
-            drawerItemModel: DrawerItemModel(
-              image: Assets.imagesSettings,
-              title: 'Setings System',
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: Column(
+              children: [
+                Expanded(child: SizedBox()),
+                InActiveDrawerItem(
+                  drawerItemModel: DrawerItemModel(
+                    image: Assets.imagesSettings,
+                    title: 'Setings System',
+                  ),
+                ),
+                InActiveDrawerItem(
+                  drawerItemModel: DrawerItemModel(
+                    image: Assets.imagesLogout,
+                    title: 'Log Out',
+                  ),
+                ),
+                SizedBox(height: 40),
+              ],
             ),
           ),
-          InActiveDrawerItem(
-            drawerItemModel: DrawerItemModel(
-              image: Assets.imagesLogout,
-              title: 'Log Out',
-            ),
-          ),
-          SizedBox(height: 40),
         ],
       ),
     );
